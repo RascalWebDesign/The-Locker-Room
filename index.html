@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Locker Room</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="signed-out">
+    <section class="auth-screen" aria-label="Account access">
+      <div class="auth-card">
+        <div class="auth-brand">
+          <span class="brand__mark">LR</span>
+          <span>The Locker Room</span>
+        </div>
+        <h1>Sign in to your team room.</h1>
+        <p>Your teams, players, schedules, and announcements save under your account on this device.</p>
+        <form class="auth-form" id="authForm">
+          <label>
+            <span>Username</span>
+            <input id="authUsername" type="text" autocomplete="username" maxlength="36" placeholder="coach-name" required>
+          </label>
+          <label>
+            <span>Password</span>
+            <input id="authPassword" type="password" autocomplete="current-password" maxlength="48" placeholder="Password" required>
+          </label>
+          <p class="auth-message" id="authMessage" aria-live="polite"></p>
+          <div class="auth-actions">
+            <button class="button button--primary" id="signInButton" type="submit">Sign In</button>
+            <button class="button button--ghost" id="signUpButton" type="button">Create Account</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <header class="hero">
+      <nav class="topbar" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="The Locker Room home">
+          <span class="brand__mark">LR</span>
+          <span class="brand__name">The Locker Room</span>
+        </a>
+        <div class="navlinks">
+          <a href="#stats">Stats</a>
+          <a href="#schedule">Practice</a>
+          <a href="#announcements">Announcements</a>
+          <a href="#calendar">Calendar</a>
+        </div>
+        <div class="account-menu">
+          <span id="accountName">Signed in</span>
+          <button class="button button--ghost button--small" id="signOutButton" type="button">Sign Out</button>
+        </div>
+      </nav>
+      <section class="hero__content" id="top">
+        <div class="hero__heading">
+          <h1>The Locker Room</h1>
+          <p class="hero__tagline">Keeps your team organized, connected, and ready.</p>
+        </div>
+        <p class="hero__copy">Track player stats, plan practices and games, and share team announcements from one place.</p>
+        <div class="hero-app">
+          <div class="hero-app__bar">
+            <span>Team dashboard</span>
+            <span>Live local workspace</span>
+          </div>
+          <div class="hero-dashboard" aria-label="Current team dashboard">
+            <article>
+              <span class="dashboard__label">Current team</span>
+              <strong id="activeTeamName">Lightning Varsity</strong>
+            </article>
+            <article>
+              <span class="dashboard__label">Sport</span>
+              <strong id="activeSportName">Soccer</strong>
+            </article>
+            <article>
+              <span class="dashboard__label">Roster</span>
+              <strong id="activeRosterCount">6 players</strong>
+            </article>
+            <article>
+              <span class="dashboard__label">Next up</span>
+              <strong id="activeNextEvent">Thu practice</strong>
+            </article>
+          </div>
+          <div class="team-console">
+            <div class="hero-controls">
+              <label class="hero-picker">
+                <span>Team</span>
+                <select id="teamSelect" aria-label="Choose team"></select>
+              </label>
+              <label class="hero-picker">
+                <span>Sport</span>
+                <select id="sportSelect" aria-label="Choose sport">
+                  <option value="soccer">Soccer</option>
+                  <option value="basketball">Basketball</option>
+                  <option value="baseball">Baseball</option>
+                  <option value="football">Football</option>
+                  <option value="volleyball">Volleyball</option>
+                  <option value="hockey">Hockey</option>
+                </select>
+              </label>
+            </div>
+            <form class="team-form" id="teamForm">
+              <label>
+                <span>New team</span>
+                <input id="newTeamName" type="text" maxlength="42" placeholder="Team name" required>
+              </label>
+              <label>
+                <span>Sport</span>
+                <select id="newTeamSport" aria-label="New team sport">
+                  <option value="soccer">Soccer</option>
+                  <option value="basketball">Basketball</option>
+                  <option value="baseball">Baseball</option>
+                  <option value="football">Football</option>
+                  <option value="volleyball">Volleyball</option>
+                  <option value="hockey">Hockey</option>
+                </select>
+              </label>
+              <button class="button button--primary" type="submit">Add Team</button>
+            </form>
+            <button class="button button--danger team-delete" id="deleteTeamButton" type="button">Delete Current Team</button>
+          </div>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#stats">View Stats</a>
+            <a class="button button--ghost" href="#announcements">Post Update</a>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="summary-band" aria-label="Season summary">
+        <article>
+          <span class="summary__value" id="teamWins">8</span>
+          <span class="summary__label">Teams</span>
+        </article>
+        <article>
+          <span class="summary__value" id="teamAttendance">94%</span>
+          <span class="summary__label">Practice Attendance</span>
+        </article>
+        <article>
+          <span class="summary__value" id="teamGoals">41</span>
+          <span class="summary__label">Total Points</span>
+        </article>
+        <article>
+          <span class="summary__value" id="teamNext">Thu</span>
+          <span class="summary__label">Next Practice</span>
+        </article>
+      </section>
+
+      <section class="section image-feature" aria-label="Team command center">
+        <div class="image-feature__media">
+          <img src="team-command-center.png" alt="Locker room with team sports gear and planning boards">
+        </div>
+        <div class="image-feature__copy">
+          <p class="eyebrow">Team command center</p>
+          <h2>Everything feels connected.</h2>
+          <p>Use the page like a digital locker room: roster details, event plans, calendar history, and messages all stay together for every team you add.</p>
+          <div class="color-stack" aria-label="Sports tracked">
+            <span>Hockey</span>
+            <span>Basketball</span>
+            <span>Soccer</span>
+            <span>Baseball</span>
+            <span>Football</span>
+            <span>Volleyball</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section detail-strip" aria-label="Locker room tools">
+        <article>
+          <span class="detail-icon">01</span>
+          <h3>Roster control</h3>
+          <p>Edit names, jersey numbers, positions, games, points, assists, and attendance directly in the table.</p>
+        </article>
+        <article>
+          <span class="detail-icon">02</span>
+          <h3>Schedule planning</h3>
+          <p>Add practices and games, keep upcoming items clean, and still see older events in the calendar.</p>
+        </article>
+        <article>
+          <span class="detail-icon">03</span>
+          <h3>Team communication</h3>
+          <p>Post quick announcements for players, families, coaches, and team managers from one shared board.</p>
+        </article>
+      </section>
+
+      <section class="section grid-two" id="stats">
+        <div class="section__intro">
+          <p class="eyebrow">Player stats</p>
+          <h2>Track the numbers that matter.</h2>
+          <p>Search the roster, compare player progress, and spot who is trending up before lineup decisions.</p>
+          <label class="search">
+            <span>Search player</span>
+            <input id="playerSearch" type="search" placeholder="Name or position">
+          </label>
+          <form class="player-form" id="playerForm">
+            <label>
+              <span>New player name</span>
+              <input id="newPlayerName" type="text" maxlength="48" placeholder="Player name" required>
+            </label>
+            <label>
+              <span>Position</span>
+              <input id="newPlayerPosition" type="text" maxlength="28" placeholder="Forward" required>
+            </label>
+            <label>
+              <span>Jersey number</span>
+              <input id="newPlayerNumber" type="number" min="0" max="99" placeholder="27" required>
+            </label>
+            <button class="button button--primary" type="submit">Add Player</button>
+          </form>
+          <form class="stat-form" id="statForm">
+            <label>
+              <span>Player</span>
+              <select id="statPlayer" required></select>
+            </label>
+            <div class="form-grid">
+              <label>
+                <span>Points</span>
+                <input id="statPoints" type="number" min="0" max="99" value="0" required>
+              </label>
+              <label>
+                <span>Assists</span>
+                <input id="statAssists" type="number" min="0" max="99" value="0" required>
+              </label>
+            </div>
+            <label class="checkline">
+              <input id="statPresent" type="checkbox" checked>
+              <span>Attended practice</span>
+            </label>
+            <button class="button button--primary" type="submit">Log Stat Line</button>
+          </form>
+        </div>
+        <div class="stats-workspace">
+          <div class="insight-grid" aria-label="Team leaders">
+            <article>
+              <span>Top scorer</span>
+              <strong id="topScorer">TBD</strong>
+            </article>
+            <article>
+              <span>Top assists</span>
+              <strong id="topAssists">TBD</strong>
+            </article>
+            <article>
+              <span>Best attendance</span>
+              <strong id="topAttendance">TBD</strong>
+            </article>
+            <article>
+              <span>Games logged</span>
+              <strong id="gamesLogged">0</strong>
+            </article>
+          </div>
+          <div class="table-panel">
+            <table>
+              <thead>
+                <tr>
+                  <th>Player</th>
+                  <th>No.</th>
+                  <th>Pos</th>
+                  <th>Games</th>
+                  <th>Pts</th>
+                  <th>Ast</th>
+                  <th>Att.</th>
+                  <th>Edit</th>
+                </tr>
+              </thead>
+              <tbody id="statsRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section schedule-section" id="schedule">
+        <div class="section__intro section__intro--wide">
+          <p class="eyebrow">Team schedule</p>
+          <h2>Upcoming sessions.</h2>
+          <p>Games and practices stay here until their date passes, then remain available in the calendar.</p>
+        </div>
+        <form class="practice-form" id="practiceForm">
+          <label>
+            <span>Event</span>
+            <select id="eventType" required>
+              <option value="practice">Practice</option>
+              <option value="game">Game</option>
+            </select>
+          </label>
+          <label>
+            <span>Date</span>
+            <input id="practiceDate" type="date" required>
+          </label>
+          <label>
+            <span>Time</span>
+            <input id="practiceTime" type="text" placeholder="5:30 PM" required>
+          </label>
+          <label>
+            <span>Location</span>
+            <input id="practiceLocation" type="text" placeholder="North Field" required>
+          </label>
+          <label>
+            <span>Focus</span>
+            <input id="practiceFocus" type="text" placeholder="Shooting and scrimmage" required>
+          </label>
+          <button class="button button--primary" type="submit">Add Event</button>
+        </form>
+        <div class="schedule-notes" aria-label="Planning checklist">
+          <article>
+            <h3>Before practice</h3>
+            <p>Confirm location, time, gear, and the main focus so everyone shows up ready.</p>
+          </article>
+          <article>
+            <h3>Game day</h3>
+            <p>Use announcements for arrival time, jersey color, opponent notes, and snack duty.</p>
+          </article>
+          <article>
+            <h3>After events</h3>
+            <p>Past games and practices leave the upcoming list but stay saved in the calendar history.</p>
+          </article>
+        </div>
+        <div class="schedule-list" id="scheduleList"></div>
+      </section>
+
+      <section class="section announcements-layout" id="announcements">
+        <div class="section__intro">
+          <p class="eyebrow">Team announcements</p>
+          <h2>Share quick updates.</h2>
+          <p>Post reminders for uniforms, travel, snack duty, rain plans, or anything the team needs to know.</p>
+          <form class="announce-form" id="announceForm">
+            <label>
+              <span>Title</span>
+              <input id="announceTitle" type="text" maxlength="52" placeholder="Game day reminder" required>
+            </label>
+            <label>
+              <span>Message</span>
+              <textarea id="announceBody" maxlength="180" placeholder="Bring white jerseys and arrive by 5:15." required></textarea>
+            </label>
+            <button class="button button--primary" type="submit">Add Announcement</button>
+          </form>
+        </div>
+        <div class="announcement-feed" id="announcementFeed"></div>
+      </section>
+
+      <section class="calendar-section" id="calendar">
+        <div class="calendar-inner">
+          <div class="calendar-heading">
+            <div>
+              <p class="eyebrow">Team calendar</p>
+              <h2>Games, practices, and history.</h2>
+            </div>
+            <div class="calendar-nav" aria-label="Calendar navigation">
+              <button id="calendarPrevious" type="button" aria-label="Previous month">&lt;</button>
+              <strong id="calendarTitle"></strong>
+              <button id="calendarNext" type="button" aria-label="Next month">&gt;</button>
+            </div>
+          </div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>The Locker Room</span>
+      <span>Built for coaches, players, and families.</span>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
